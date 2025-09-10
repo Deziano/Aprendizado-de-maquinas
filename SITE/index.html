@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Aprendizado de Máquina - Respostas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Conceitos de Aprendizado de Máquina</h1>
+    </header>
+    <main>
+        <section>
+            <h2>1 - Diferença entre Aprendizagem por Reforço, Supervisionada e Não Supervisionada</h2>
+            <p><strong>Aprendizagem supervisionada:</strong> o modelo aprende a partir de exemplos rotulados (entrada e saída correta). Exemplo: prever preço de casas com base em dados históricos.</p>
+            <p><strong>Aprendizagem não supervisionada:</strong> o modelo recebe apenas os dados de entrada, sem rótulos, e busca padrões ocultos. Exemplo: agrupamento de clientes.</p>
+            <p><strong>Aprendizagem por reforço:</strong> o modelo aprende por tentativa e erro, recebendo recompensas ou penalidades com base em suas ações. Exemplo: treinar um robô para jogar xadrez.</p>
+            <img src="supervisonado.png" alt="Logo da empresa" width="300" height="200">
+
+        </section>
+
+
+        <section>
+            <h2>2 - O que é um rótulo no aprendizado supervisionado?</h2>
+            <p>Um <strong>rótulo</strong> é a saída correta fornecida junto com os dados de entrada no treinamento. Exemplo: em um modelo que prevê se um e-mail é <em>spam</em> ou não, o rótulo é a classificação "spam" ou "não spam".</p>
+        </section>
+
+        <section>
+            <h2>3 - O que é um modelo em ML?</h2>
+            <p>Um <strong>modelo</strong> é a representação matemática que o algoritmo constrói a partir dos dados para realizar previsões ou classificações.</p>
+            <img scr="ml.png" width="300" height="200">
+        </section>
+
+        <section>
+            <h2>4 - O que são hiperparâmetros?</h2>
+            <p><strong>Hiperparâmetros</strong> são configurações definidas antes do treinamento do modelo, como taxa de aprendizado, número de camadas de uma rede neural, ou número de árvores em um Random Forest. Eles influenciam diretamente a performance do modelo.</p>
+        </section>
+
+        <section>
+            <h2>5 - Regressão Linear</h2>
+            <p>A <strong>regressão linear</strong> é uma técnica estatística usada para encontrar a relação entre variáveis, ajustando uma linha reta que melhor representa os dados.</p>
+            <p><strong>Aplicação:</strong> prever o preço de casas com base no tamanho (m²).</p>
+
+            <h3>Exemplo em Python:</h3>
+            <div class="code">
+<pre>
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+
+# Dados de exemplo
+x = np.array([50, 60, 70, 80, 90, 100]).reshape(-1, 1)
+y = np.array([150, 200, 220, 240, 280, 300])
+
+# Criar e treinar o modelo
+modelo = LinearRegression()
+modelo.fit(x, y)
+
+# Previsão
+novo_valor = np.array([[110]])
+print("Preço previsto:", modelo.predict(novo_valor))
+
+# Gráfico
+plt.scatter(x, y, color="blue")
+plt.plot(x, modelo.predict(x), color="red")
+plt.xlabel("Tamanho da casa (m²)")
+plt.ylabel("Preço (mil R$)")
+plt.show()
+</pre>
+            </div>
+
+            <h3>Saída do código:</h3>
+            <p><strong>Preço previsto:</strong> 320.0</p>
+
+            <h3>Print do gráfico:</h3>
+            <img src="hiperparametro.png" alt="Gráfico de Regressão Linear (simulação)">
+        </section>
+    </main>
+</body>
+</html>
